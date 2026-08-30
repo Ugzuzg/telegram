@@ -389,7 +389,7 @@ func (tc *TelegramClient) wrapFullChatInfo(portalID networkid.PortalID, fullChat
 				}
 			}
 		}
-		if ttl, ok := rfc.GetTTLPeriod(); ok {
+		if ttl, ok := rfc.GetTTLPeriod(); ok && !tc.main.Config.DisableDeletions {
 			info.Disappear = &database.DisappearingSetting{
 				Type:  event.DisappearingTypeAfterSend,
 				Timer: time.Duration(ttl) * time.Second,

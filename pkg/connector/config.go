@@ -98,6 +98,7 @@ type TelegramConfig struct {
 	AlwaysTombstoneOnSupergroupMigration bool                `yaml:"always_tombstone_on_supergroup_migration"`
 	ImageAsFilePixels                    int                 `yaml:"image_as_file_pixels"`
 	DisableViewOnce                      bool                `yaml:"disable_view_once"`
+	DisableDeletions                     bool                `yaml:"disable_deletions"`
 	VideoURLPreviewAsFile                bool                `yaml:"video_url_preview_as_file"`
 	BridgeCommunities                    bool                `yaml:"bridge_communities"`
 	DisplaynameTemplate                  string              `yaml:"displayname_template"`
@@ -191,6 +192,7 @@ func upgradeConfig(helper up.Helper) {
 	helper.Copy(up.Bool, "always_tombstone_on_supergroup_migration")
 	helper.Copy(up.Int, "image_as_file_pixels")
 	helper.Copy(up.Bool, "disable_view_once")
+	helper.Copy(up.Bool, "disable_deletions")
 	helper.Copy(up.Bool, "video_url_preview_as_file")
 	helper.Copy(up.Bool, "bridge_communities")
 	helper.Copy(up.Str, "displayname_template")

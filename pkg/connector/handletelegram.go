@@ -455,6 +455,10 @@ func (tc *TelegramClient) handleServiceMessage(ctx context.Context, msg *tg.Mess
 		})
 		return resultToError(res)
 	case *tg.MessageActionSetMessagesTTL:
+		if tc.main.Config.DisableDeletions {
+			zerolog.Ctx(ctx).Debug().Msg("Ignoring disappearing message timer change, deletion bridging is disabled")
+			return nil
+		}
 		setting := database.DisappearingSetting{
 			Type:  event.DisappearingTypeAfterSend,
 			Timer: time.Duration(action.Period) * time.Second,
@@ -824,6 +828,10 @@ func (tc *TelegramClient) onUserName(ctx context.Context, e tg.Entities, update 
 }
 
 func (tc *TelegramClient) onDeleteMessages(ctx context.Context, channelID int64, update IGetMessages) error {
+	if tc.main.Config.DisableDeletions {
+		zerolog.Ctx(ctx).Debug().Msg("Ignoring message deletions, deletion bridging is disabled")
+		return nil
+	}
 	for _, messageID := range update.GetMessages() {
 		wrappedMessageID := ids.MakeMessageID(channelID, messageID)
 		var portalKey networkid.PortalKey

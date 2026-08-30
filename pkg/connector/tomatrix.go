@@ -301,7 +301,7 @@ func (tc *TelegramClient) convertToMatrix(
 		}
 	}
 
-	if ttl, ok := msg.GetTTLPeriod(); ok && disappearingSetting == nil {
+	if ttl, ok := msg.GetTTLPeriod(); ok && disappearingSetting == nil && !tc.main.Config.DisableDeletions {
 		cm.Disappear = database.DisappearingSetting{
 			Type:  event.DisappearingTypeAfterSend,
 			Timer: time.Duration(ttl) * time.Second,
@@ -582,6 +582,9 @@ func (tc *TelegramClient) convertMediaRequiringUpload(
 				// Even though normal message TTLs are after send, media is after read
 				Type:  event.DisappearingTypeAfterRead,
 				Timer: time.Duration(ttl) * time.Second,
+			}
+			if tc.main.Config.DisableDeletions {
+				disappearingSetting = nil
 			}
 		}
 	}

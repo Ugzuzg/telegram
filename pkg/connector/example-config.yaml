@@ -114,6 +114,10 @@ always_tombstone_on_supergroup_migration: false
 image_as_file_pixels: 16777216
 # Should view-once messages be disabled entirely?
 disable_view_once: false
+# Should message deletions on Telegram be bridged to Matrix?
+# If true, messages deleted on Telegram will stay in the Matrix room, and
+# disappearing message timers (including view-once media) won't be bridged.
+disable_deletions: false
 # Should video URL previews be bridged as m.video messages to Matrix?
 # By default, video URL previews will not be bridged.
 video_url_preview_as_file: false
